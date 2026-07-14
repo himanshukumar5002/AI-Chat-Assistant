@@ -1,10 +1,8 @@
 const express = require('express');
-const { getRegisterController, postRegisterController, getLoginController, postLoginController, userLogout } = require('../controllers/auth.controller');
+const { getRegisterController, postRegisterController, getLoginController, postLoginController, getMeController, userLogout } = require('../controllers/auth.controller');
+const authMiddleware = require('../middleware/auth.middleware');
 
 const router = express.Router();
-
-// router.get('/register', getRegisterController)
-// router.post('/register', postRegisterController)
 
 router.route('/register')
     .get(getRegisterController)
@@ -13,6 +11,9 @@ router.route('/register')
 router.route('/login')
     .get(getLoginController)
     .post(postLoginController);
+
+router.route('/me')
+    .get(authMiddleware.authUser, getMeController);
 
 router.route('/logout')
     .get(userLogout);
